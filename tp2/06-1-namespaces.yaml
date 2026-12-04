@@ -1,0 +1,10 @@
+# Namespaces utilisés pour les exercices de communication et de suppression.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: dev
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: prod

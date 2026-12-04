@@ -1,0 +1,5 @@
+# Namespace de travail des exercices.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: tp2

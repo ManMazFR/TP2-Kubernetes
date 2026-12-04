@@ -1,0 +1,33 @@
+# Exemples de placement par labels disk=ssd et disk=nvme.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: fast-app
+  labels:
+    app: fast-app
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: fast-app
+  template:
+    metadata:
+      labels:
+        app: fast-app
+    spec:
+      containers:
+        - name: web
+          image: nginx:1.27
+      nodeSelector:
+        disk: ssd
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: nvme
+spec:
+  containers:
+    - name: web
+      image: nginx:1.27
+  nodeSelector:
+    disk: nvme

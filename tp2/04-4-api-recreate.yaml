@@ -1,0 +1,36 @@
+# Variante Recreate pour observer le remplacement des anciens Pods.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: api-recreate
+  labels:
+    app: api-recreate
+    tier: backend
+spec:
+  replicas: 4
+  selector:
+    matchLabels:
+      app: api-recreate
+      tier: backend
+  strategy:
+    type: Recreate
+  template:
+    metadata:
+      labels:
+        app: api-recreate
+        tier: backend
+    spec:
+      containers:
+        - name: whoami
+          image: traefik/whoami:v1.10
+          resources:
+            requests:
+              cpu: "50m"
+              memory: "32Mi"
+            limits:
+              cpu: "100m"
+              memory: "64Mi"
+          readinessProbe:
+            httpGet:
+              path: "/"
+              port: 80

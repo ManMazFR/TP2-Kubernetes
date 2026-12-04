@@ -1,0 +1,20 @@
+# Exemples de placement direct sur un nœud existant ou absent.
+apiVersion: v1
+kind: Pod
+metadata:
+  name: pinned
+spec:
+  containers:
+    - name: web
+      image: nginx:1.27
+  nodeName: tp2-m02
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: pinned-inexistant
+spec:
+  containers:
+    - name: web
+      image: nginx:1.27
+  nodeName: noeud-inexistant

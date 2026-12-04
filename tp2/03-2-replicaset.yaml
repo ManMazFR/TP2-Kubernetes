@@ -1,0 +1,18 @@
+# ReplicaSet utilisé pour observer le remplacement et l’adoption des Pods.
+apiVersion: apps/v1
+kind: ReplicaSet
+metadata:
+  name: portal-rs
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: portal-rs
+  template:
+    metadata:
+      labels:
+        app: portal-rs
+    spec:
+      containers:
+        - name: web
+          image: nginx:1.27

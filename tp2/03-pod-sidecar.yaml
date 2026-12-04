@@ -1,0 +1,33 @@
+# Nginx sert le fichier mis à jour par writer dans le volume partagé.
+apiVersion: v1
+kind: Pod
+metadata:
+  name: web-sidecar
+spec:
+  containers:
+    - name: web
+      image: nginx:1.27
+      ports:
+        - containerPort: 80
+      volumeMounts:
+        - name: shared-data
+          mountPath: /usr/share/nginx/html
+
+    - name: writer
+      image: busybox:1.36
+      command:
+        - sh
+        - -c
+        - |
+          while true; do
+            date > /data/index.html
+            cat /data/index.html
+            sleep 5
+          done
+      volumeMounts:
+        - name: shared-data
+          mountPath: /data
+
+  volumes:
+    - name: shared-data
+      emptyDir: {}
